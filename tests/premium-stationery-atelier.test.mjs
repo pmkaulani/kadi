@@ -52,3 +52,8 @@ test('atelier hides loose background atmosphere but preserves envelope opening c
   assert.match(atelierSource, /<EnvelopeRenderer/);
   assert.doesNotMatch(stylesheet, /\.ka-atelier__preview \.iv-envelope-hitarea\s*\{[^}]*display:\s*none/s);
 });
+
+
+test('postage stamp sits wholly inside the narrowing outer flap', () => {
+  assert.match(stylesheet, /\.iv-world \.iv-postage-stamp\s*\{[\s\S]*?top:\s*4%;[\s\S]*?right:\s*12%;[\s\S]*?width:\s*clamp\(20px, 5vw, 30px\)/);
+});
