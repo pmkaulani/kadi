@@ -16,7 +16,8 @@ export type MotionPreset =
   | 'holiday-celebration'
   | 'product-launch'
   | 'cultural-celebration'
-  | 'corporate-minimal';
+  | 'corporate-minimal'
+  | 'silver-lace-rococo';
 
 export interface TemplatePalette {
   primary: string;
@@ -33,7 +34,16 @@ export interface TemplatePalette {
 }
 
 export interface TemplateLiner {
-  id: 'floral' | 'geometric' | 'gold-foil' | 'botanical' | 'minimal' | 'terracotta' | 'african-print';
+  id:
+    | 'floral'
+    | 'geometric'
+    | 'gold-foil'
+    | 'botanical'
+    | 'minimal'
+    | 'terracotta'
+    | 'african-print'
+    | 'blue-floral'
+    | 'sage-botanical';
   name: string;
   className: string;
   patternSvg?: string;
@@ -46,10 +56,31 @@ export interface TemplateSeal {
   borderStyle?: string;
 }
 
-export type InvitationExperienceTheme = 'savannah-twilight' | 'ruby-disco' | 'gift-box' | 'pastel-garden' | 'sage-love-letter' | 'memorial';
+export type OpeningMechanism =
+  | 'classic-wax-flap'
+  | 'blue-floral-fold'
+  | 'sage-gatefold';
+
+export interface OpeningExperienceConfig {
+  mechanism: OpeningMechanism;
+  ribbon?: 'silver-satin' | 'sage-satin';
+  durationMs: number;
+}
+
+export type InvitationExperienceTheme =
+  | 'savannah-twilight'
+  | 'ruby-disco'
+  | 'gift-box'
+  | 'pastel-garden'
+  | 'sage-love-letter'
+  | 'blue-floral-ribbon'
+  | 'sage-embossed-gatefold'
+  | 'silver-lace-rococo'
+  | 'memorial';
 
 export interface TemplateDefinition {
   experienceTheme?: InvitationExperienceTheme;
+  openingConfig?: OpeningExperienceConfig;
   id: string;
   version: string;
   name: string;

@@ -323,6 +323,33 @@ function resolveArtDirection(template: TemplateDefinition): ArtDirection {
       detailSize: 12, headingFont: 'Cormorant Garamond',
     };
   }
+  if (id === 'blue-floral-ribbon-wedding') {
+    return {
+      eyebrow: 'WITH ALL OUR LOVE WE INVITE YOU',
+      request: 'joyfully invite you to the wedding of',
+      photo: { x: 86, y: 42, width: 308, height: 240 }, mask: 'none',
+      titleY: 320, titleHeight: 82, titleMax: 40, detailsY: 426, venueY: 468, venueHeight: 58,
+      detailSize: 11.5, headingFont: 'Playfair Display',
+    };
+  }
+  if (id === 'sage-embossed-gatefold-wedding') {
+    return {
+      eyebrow: 'WITH ALL OUR LOVE, WE INVITE YOU',
+      request: 'We are getting married',
+      photo: { x: 92, y: 42, width: 296, height: 238 }, mask: 'oval',
+      titleY: 318, titleHeight: 82, titleMax: 40, detailsY: 424, venueY: 466, venueHeight: 58,
+      detailSize: 11.5, headingFont: 'Cormorant Garamond',
+    };
+  }
+  if (id === 'silver-lace-rococo') {
+    return {
+      eyebrow: 'TOGETHER WITH THEIR FAMILIES',
+      request: "We're getting married",
+      photo: { x: 92, y: 42, width: 296, height: 238 }, mask: 'arch',
+      titleY: 318, titleHeight: 82, titleMax: 40, detailsY: 424, venueY: 466, venueHeight: 58,
+      detailSize: 11.5, headingFont: 'Cormorant Garamond',
+    };
+  }
   if (id === 'ruby-disco-birthday') {
     return {
       eyebrow: 'TONIGHT IS YOURS', request: 'A little sparkle. A lot of memories.',

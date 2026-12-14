@@ -235,6 +235,11 @@ export function buildTemplatePreviewInvitationConfig(
   const sample = template.sampleData;
   const isMemorial = template.category === 'memorial' || template.category === 'funeral';
   const isBirthday = template.category === 'birthday';
+  const isRibbonWedding =
+    template.experienceTheme === 'blue-floral-ribbon' ||
+    template.experienceTheme === 'sage-embossed-gatefold' ||
+    template.experienceTheme === 'silver-lace-rococo';
+  const isSilverRococo = template.experienceTheme === 'silver-lace-rococo';
 
   const previewEvent: EventEntity = {
     id: `template-${template.id}`,
@@ -253,16 +258,63 @@ export function buildTemplatePreviewInvitationConfig(
     timezone: 'Africa/Nairobi',
     venue: sample.venue,
     city: sample.city,
+    directionsNote: isRibbonWedding
+      ? 'Complimentary guest parking is available at the main gate; shuttle transfers run from the town pier every 20 minutes.'
+      : undefined,
+    dressCode: isRibbonWedding
+      ? 'We kindly ask for evening attire. Please avoid white.'
+      : undefined,
     story: sample.story,
     heroImage: sample.heroImage,
     galleryImages: sample.galleryImages || [],
     milestoneAge: sample.milestoneAge,
-    rsvpDeadline: '',
+    rsvpDeadline: isRibbonWedding ? '19 April 2027' : '',
     mpesaType: 'till',
     mpesaNumber: '8249102',
     mpesaRecipient: sample.celebrants || 'Event Host',
     mpesaReference: sample.title,
-    ourStoryMilestones: sample.story
+    ceremonyDetails: isRibbonWedding
+      ? {
+          name: sample.venue,
+          time: sample.time,
+          address: isSilverRococo ? 'Plaza Duquesa de Parcent' : 'Via Regina 2, Tremezzo',
+          dressCode: 'We kindly ask for evening attire. Please avoid white.',
+          dressCodeColors: isSilverRococo
+            ? ['#D8DADF', '#B8BCC4', '#E8E9ED', '#F8F7F5']
+            : ['#B97D86', '#E5C5C8', '#6B7D56', '#F4EDE0'],
+        }
+      : undefined,
+    receptionDetails: isRibbonWedding
+      ? {
+          name: isSilverRococo ? 'Alameda del Tajo' : 'Grand Hotel Tremezzo',
+          time: '6:30 PM',
+          address: isSilverRococo ? 'Paseo de Blas Infante' : 'Via Regina 8, Tremezzo',
+        }
+      : undefined,
+    ourStoryMilestones: isSilverRococo
+      ? [
+          {
+            yearOrDate: 'Chapter I',
+            title: 'The Meeting',
+            story: 'A white-washed courtyard, a spilled glass of wine, and a conversation that lasted until the lanterns closed for the night.',
+          },
+          {
+            yearOrDate: 'Chapter II',
+            title: 'The Adventure',
+            story: 'Slow mornings, long drives through olive groves, and a small apartment full of flowers we never remembered to water.',
+          },
+          {
+            yearOrDate: 'Chapter III',
+            title: 'The Question',
+            story: 'On the old bridge at sunrise, with the valley still asleep, one question — and the easiest yes ever given.',
+          },
+          {
+            yearOrDate: 'Chapter IV',
+            title: 'The Wedding',
+            story: 'And now, surrounded by everyone we love, we begin the chapter we have been waiting all day to celebrate.',
+          },
+        ]
+      : sample.story
       ? [
           {
             yearOrDate: 'Welcome',
@@ -271,24 +323,56 @@ export function buildTemplatePreviewInvitationConfig(
           },
         ]
       : undefined,
-    programmeSchedule: [
-      {
-        time: sample.time || '2:00 PM',
-        title: isBirthday
-          ? 'Welcome & Cake Cutting'
-          : isMemorial
-            ? 'Commemorative Service'
-            : 'Celebration Proceedings',
-        description: sample.subtitle || 'All friends and family assemble.',
-        location: sample.venue,
-      },
-    ],
-    faqItems: [
-      {
-        question: 'Where will the event be held?',
-        answer: `${sample.venue}, ${sample.city}. Secure parking is available on-site.`,
-      },
-    ],
+    programmeSchedule: isRibbonWedding
+      ? [
+          {
+            time: '15:30',
+            title: 'Guest arrival',
+            description: 'Welcome aperitivo in the villa garden.',
+            location: sample.venue,
+          },
+          {
+            time: '16:00',
+            title: 'Civil ceremony',
+            description: 'The ceremony will take place in the courtyard.',
+            location: sample.venue,
+          },
+          {
+            time: '18:30',
+            title: 'Dinner & celebrations',
+            description: 'Lakeside dinner with live music.',
+            location: 'Grand Hotel Tremezzo',
+          },
+        ]
+      : [
+          {
+            time: sample.time || '2:00 PM',
+            title: isBirthday
+              ? 'Welcome & Cake Cutting'
+              : isMemorial
+                ? 'Commemorative Service'
+                : 'Celebration Proceedings',
+            description: sample.subtitle || 'All friends and family assemble.',
+            location: sample.venue,
+          },
+        ],
+    faqItems: isRibbonWedding
+      ? [
+          {
+            question: 'Can I bring a plus one?',
+            answer: 'Please check your invitation envelope and RSVP selection for your reserved guest count.',
+          },
+          {
+            question: 'Where can I stay nearby?',
+            answer: `Boutique hotels and lakeside villas are available within 10 minutes of ${sample.venue}.`,
+          },
+        ]
+      : [
+          {
+            question: 'Where will the event be held?',
+            answer: `${sample.venue}, ${sample.city}. Secure parking is available on-site.`,
+          },
+        ],
     birthdayAbout: isBirthday
       ? {
           heading: `Celebrating ${sample.celebrants}`,

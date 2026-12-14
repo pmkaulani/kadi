@@ -1,0 +1,282 @@
+.world {
+  background: #f8f7f5;
+  color: #393b40;
+  --iv-ink: #393b40;
+  --iv-paper: #fefdfc;
+  --iv-accent: #858a92;
+}
+
+.openingStage {
+  background: radial-gradient(circle at 50% 38%, #fefdfc 0%, #eff0f3 58%, #e4e6eb 100%);
+}
+
+.miniCallout {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+  text-align: center;
+  background: #f8f7f5;
+}
+
+.miniEnvelopeWrap {
+  width: min(210px, 56vw);
+  margin: 0 auto 18px;
+}
+
+.miniEnvelopeImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.scriptHeading {
+  font-family: var(--font-great-vibes), var(--font-playfair), Georgia, serif;
+  font-size: clamp(32px, 7.5vw, 44px);
+  font-weight: 400;
+  color: #393b40;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.scriptSubheading {
+  font-family: var(--font-great-vibes), var(--font-playfair), Georgia, serif;
+  font-size: clamp(24px, 5.5vw, 32px);
+  font-weight: 400;
+  color: #4b4e54;
+  margin: 0;
+}
+
+.sectionSubline {
+  margin-top: 6px;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #777b82;
+}
+
+.countdownSection {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+  text-align: center;
+  background: #f8f7f5;
+}
+
+.countdownStage {
+  margin: 28px auto 18px;
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .countdownStage {
+    grid-template-columns: 76px 1fr 76px;
+    gap: 18px;
+  }
+}
+
+.columnSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.columnRight {
+  transform: scaleX(-1);
+}
+
+.countersGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+
+.counterItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.counterValue {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(28px, 6.5vw, 40px);
+  font-weight: 400;
+  color: #393b40;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.counterLabel {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #777b82;
+}
+
+.countdownCaption {
+  max-width: 320px;
+  margin: 12px auto 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #6b7078;
+}
+
+.journeySection {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+  background: #f8f7f5;
+  border-top: 1px solid rgb(200 202 206 / 45%);
+}
+
+.journeyList {
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.journeyRow {
+  display: grid;
+  grid-template-columns: 1fr 84px;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+}
+
+.journeyRowAlt {
+  grid-template-columns: 84px 1fr;
+  text-align: right;
+}
+
+.journeyIllustration {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.journeyTitle {
+  font-family: var(--font-great-vibes), var(--font-playfair), Georgia, serif;
+  font-size: 26px;
+  color: #393b40;
+  font-weight: 400;
+  margin: 0 0 4px;
+}
+
+.journeyMeta {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #858a92;
+  margin-bottom: 6px;
+}
+
+.journeyCopy {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #555961;
+  margin: 0;
+}
+
+.scheduleSection {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 44px 20px;
+  text-align: center;
+  background: #f8f7f5;
+  border-top: 1px solid rgb(200 202 206 / 45%);
+}
+
+.scheduleList {
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.scheduleRow {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 18px;
+  align-items: center;
+  text-align: left;
+}
+
+.scheduleIllustration {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+}
+
+.scheduleTime {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #858a92;
+  margin-bottom: 2px;
+}
+
+.scheduleTitle {
+  font-family: var(--font-great-vibes), var(--font-playfair), Georgia, serif;
+  font-size: 26px;
+  color: #393b40;
+  margin: 0;
+}
+
+.scheduleDesc {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 13px;
+  color: #666a72;
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+.dressCodeSection {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 24px 52px;
+  text-align: center;
+  background: #f8f7f5;
+  border-top: 1px solid rgb(200 202 206 / 45%);
+}
+
+.dressCodeLabel {
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #777b82;
+}
+
+.dressCodeCopy {
+  max-width: 360px;
+  margin: 12px auto 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4f535b;
+}
+
+.swatches {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid rgb(133 138 146 / 55%);
+  box-shadow: 0 2px 6px rgb(57 59 64 / 10%);
+}

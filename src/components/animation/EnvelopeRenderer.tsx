@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   CalendarDays,
@@ -17,11 +18,26 @@ import {
   ArrowUp,
 } from 'lucide-react';
 import { TemplateDefinition } from '@/lib/templates/types';
-import type { EventDesignEntity } from '@/lib/db/types';
+import type { EventDesignEntity, EventEntity } from '@/lib/db/types';
 import { WaxSeal } from '@/components/animation/WaxSeal';
 import { ScrollParallax, RevealText } from '@/components/animation/MotionToolkit';
 import { Logo } from '@/components/ui/Logo';
 import { CanvasCardView } from '@/components/studio/canvas/CanvasCardView';
+import { RibbonExperienceStage } from '@/components/animation/ribbon/RibbonExperienceStage';
+import { hasCustomAuthoredCanvas } from '@/components/animation/ribbon/BlueFloralCover';
+
+const SilverLaceGatefold = dynamic(
+  () => import('@/components/animation/SilverLaceGatefold').then((m) => m.SilverLaceGatefold),
+  { ssr: true }
+);
+const LaceHeroCover = dynamic(
+  () => import('@/components/invitations/LaceHeroCover').then((m) => m.LaceHeroCover),
+  { ssr: true }
+);
+const MiniEnvelopeCallout = dynamic(
+  () => import('@/components/invitations/MiniEnvelopeCallout').then((m) => m.MiniEnvelopeCallout),
+  { ssr: true }
+);
 
 export type AnimationPhase =
   | 'closed'
@@ -51,7 +67,11 @@ export type EnvelopeMotionStyle =
 
 export interface EnvelopeRendererProps {
   template: TemplateDefinition;
+  event?: EventEntity;
+  guestToken?: string;
   guestName?: string;
+  allowedPlusOnes?: number;
+  visibleSections?: string[];
   isDemo?: boolean;
   onPhaseChange?: (phase: AnimationPhase) => void;
   audioUrl?: string;
@@ -67,6 +87,9 @@ type ExperienceTheme =
   | 'gift-box'
   | 'pastel-garden'
   | 'sage-love-letter'
+  | 'blue-floral-ribbon'
+  | 'sage-embossed-gatefold'
+  | 'silver-lace-rococo'
   | 'memorial'
   | 'graduation'
   | 'housewarming'
@@ -102,6 +125,9 @@ export function resolveEnvelopeMotionStyle(
 
   const rawPreset = (design?.motionPreset || template.motionPreset) as string;
 
+  if (rawPreset === 'silver-lace-rococo') {
+    return 'minimal-fade';
+  }
   if (rawPreset === 'dignified-memorial' || rawPreset === 'funeral-service') {
     return 'dignified-memorial';
   }
@@ -306,7 +332,32 @@ function useReducedMotionPreference() {
   return reduced;
 }
 
-export function EnvelopeRenderer({
+export function EnvelopeRenderer(props: EnvelopeRendererProps) {
+  const theme = getExperienceTheme(props.template);
+
+  // Isolated physical ribbon & gatefold wedding experiences (do not alter WaxSeal or classic-flap themes)
+  if (theme === 'blue-floral-ribbon' || theme === 'sage-embossed-gatefold') {
+    return (
+      <RibbonExperienceStage
+        template={props.template}
+        event={props.event}
+        design={props.design}
+        guestToken={props.guestToken}
+        guestName={props.guestName}
+        allowedPlusOnes={props.allowedPlusOnes}
+        visibleSections={props.visibleSections}
+        audioUrl={props.audioUrl}
+        isDemo={props.isDemo}
+        initialPhase={props.initialPhase}
+        onPhaseChange={props.onPhaseChange}
+      />
+    );
+  }
+
+  return <ClassicEnvelopeRenderer {...props} />;
+}
+
+function ClassicEnvelopeRenderer({
   template,
   guestName,
   isDemo = false,
@@ -335,7 +386,10 @@ export function EnvelopeRenderer({
   const data = template.sampleData;
   const isBirthday = template.category === 'birthday';
   const birthdayNumber = data.milestoneAge?.toString() || data.title.match(/\b(\d{1,2})(?:st|nd|rd|th)?\b/)?.[1] || '50';
-  const hasCanvasElements = Boolean(design?.canvasElements && design.canvasElements.length > 0);
+  const hasCanvasElements =
+    theme === 'silver-lace-rococo'
+      ? hasCustomAuthoredCanvas(design)
+      : Boolean(design?.canvasElements && design.canvasElements.length > 0);
 
   const celebrantParts = React.useMemo(() => {
     const rawCelebrants = data?.celebrants;
@@ -490,7 +544,11 @@ export function EnvelopeRenderer({
       data-seal-shape={sealShape}
       data-motion-preset={motionStyle}
       data-custom-design={design ? 'true' : 'false'}
-      style={renderStyle}
+      style={
+        theme === 'silver-lace-rococo'
+          ? { ...renderStyle, backgroundColor: '#f8f7f5', color: '#393b40' }
+          : renderStyle
+      }
     >
       {/* Visual Ambiance depending on motionStyle / theme */}
       {motionStyle === 'confetti-burst' && <StarField />}
@@ -576,30 +634,52 @@ export function EnvelopeRenderer({
           className={`iv-opening-stage iv-opening-stage--${phase} ${phase !== 'closed' ? 'is-opening' : ''} ${
             phase === 'card-rising' || phase === 'settling' ? 'card-rising' : ''
           } ${phase === 'settling' ? 'is-settling' : ''}`}
+          style={
+            theme === 'silver-lace-rococo'
+              ? {
+                  background:
+                    'radial-gradient(circle at 50% 38%, #fefdfc 0%, #eff0f3 58%, #e4e6eb 100%)',
+                  color: '#393b40',
+                }
+              : undefined
+          }
           data-phase={phase}
           aria-label="Open your sealed invitation"
         >
           {/* Personalised opening: let the event and celebrants lead. */}
-          <div className="iv-opening-copy">
-            <p className="iv-eyebrow">
-              {template.category === 'memorial' || template.category === 'funeral'
-                ? 'In loving memory'
-                : isBirthday
-                ? 'A celebration awaits'
-                : template.category === 'wedding' || template.category === 'engagement'
-                ? 'A day made for two'
-                : 'You are invited'}
-            </p>
-            <h1 className="iv-opening-title">
-              {data.celebrants || data.title}
-            </h1>
-            {data.subtitle && data.subtitle !== (data.celebrants || data.title) && (
-              <p className="iv-opening-subtitle">{data.subtitle}</p>
-            )}
-          </div>
+          {theme !== 'silver-lace-rococo' && (
+            <div className="iv-opening-copy">
+              <p className="iv-eyebrow">
+                {template.category === 'memorial' || template.category === 'funeral'
+                  ? 'In loving memory'
+                  : isBirthday
+                  ? 'A celebration awaits'
+                  : template.category === 'wedding' || template.category === 'engagement'
+                  ? 'A day made for two'
+                  : 'You are invited'}
+              </p>
+              <h1 className="iv-opening-title">
+                {data.celebrants || data.title}
+              </h1>
+              {data.subtitle && data.subtitle !== (data.celebrants || data.title) && (
+                <p className="iv-opening-subtitle">{data.subtitle}</p>
+              )}
+            </div>
+          )}
 
           {/* 3D Physical Stationery Assembly */}
-          <motion.button
+          {theme === 'silver-lace-rococo' ? (
+            <SilverLaceGatefold
+              phase={phase}
+              disabled={phase !== 'closed'}
+              onOpen={openEnvelope}
+              celebrants={data.celebrants || data.title}
+              date={data.date}
+              subtitle={data.subtitle}
+              guestName={guestName}
+            />
+          ) : (
+            <motion.button
             className="iv-envelope-hitarea"
             style={renderStyle}
             type="button"
@@ -890,6 +970,7 @@ export function EnvelopeRenderer({
               </span>
             </span>
           </motion.button>
+          )}
 
           {/* The recipient is addressed on the envelope; keep the interaction prompt quiet. */}
           {phase === 'closed' ? (
@@ -909,10 +990,28 @@ export function EnvelopeRenderer({
         /* Full Editorial Invitation Revealed Stage with Scroll Parallax & Content Sections */
         <motion.main
           className={`iv-invitation iv-invitation--${theme}`}
+          style={
+            theme === 'silver-lace-rococo'
+              ? { backgroundColor: '#f8f7f5', color: '#393b40' }
+              : undefined
+          }
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.55 }}
         >
+          {!hasCanvasElements && theme === 'silver-lace-rococo' && (
+            <>
+              <LaceHeroCover
+                celebrants={data.celebrants || data.title}
+                subtitle={data.subtitle}
+                date={data.date}
+                venue={data.venue}
+                city={data.city}
+                guestName={guestName}
+              />
+              <MiniEnvelopeCallout />
+            </>
+          )}
           {hasCanvasElements && (
             <section className="kadi-stationery-suite pt-12 pb-8 sm:py-12 flex flex-col items-center justify-start sm:justify-center w-full min-w-0">
               <div className="kadi-canvas-card-wrapper w-full max-w-[460px] px-2 sm:px-4 flex justify-center overflow-visible">

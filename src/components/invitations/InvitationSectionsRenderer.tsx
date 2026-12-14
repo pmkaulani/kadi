@@ -23,6 +23,14 @@ import { CountdownSection } from '@/components/invitations/CountdownSection';
 
 import type { InvitationBlockConfig } from '@/lib/blocks/types';
 import { BlockRenderer } from '@/components/blocks/BlockRenderer';
+import type { InvitationExperienceTheme } from '@/lib/templates/types';
+import { CountdownIllustration } from '@/components/invitations/CountdownIllustration';
+import { LaceOrnamentalFrame } from '@/components/invitations/LaceOrnamentalFrame';
+import {
+  SilverLaceJourneySection,
+  SilverLaceScheduleSection,
+  SilverLaceDressCodeSection,
+} from '@/components/invitations/SilverLaceSections';
 
 /**
  * The single canonical content-section renderer used across all contexts:
@@ -43,6 +51,7 @@ export interface InvitationSectionsRendererProps {
   guestToken?: string;
   guestName?: string;
   previewMode?: boolean;
+  experienceTheme?: InvitationExperienceTheme;
 }
 
 function buildCalendarData(event: EventEntity) {
@@ -62,27 +71,91 @@ export function InvitationSectionsRenderer({
   guestToken,
   guestName,
   previewMode = false,
+  experienceTheme,
 }: InvitationSectionsRendererProps) {
-  // If structured blocks are provided, render via BlockRenderer
+  const calendar = buildCalendarData(event);
+  const isSilverRococo = experienceTheme === 'silver-lace-rococo';
+
+  const resolvedMilestones = event.ourStoryMilestones?.length
+    ? event.ourStoryMilestones
+    : event.story
+      ? [{ yearOrDate: 'A note from the hosts', title: 'Our story', story: event.story }]
+      : [];
+
+  // If structured blocks are provided, render via BlockRenderer (with theme-specific framing where defined)
   if (blocks && blocks.length > 0) {
     return (
       <>
-        {blocks.map((block) => (
-          <BlockRenderer
-            key={block.id}
-            block={block}
-            event={event}
-            guestToken={guestToken}
-            guestName={guestName}
-            previewMode={previewMode}
-          />
-        ))}
+        {blocks.map((block) => {
+          if (isSilverRococo) {
+            if (block.type === 'countdown' && event.date) {
+              return (
+                <CountdownIllustration
+                  key={block.id}
+                  eventDate={event.date}
+                  eventTime={event.time}
+                  timezone={event.timezone}
+                  caption={event.countdownLabel}
+                />
+              );
+            }
+            if (block.type === 'rich-text' && resolvedMilestones.length > 0) {
+              return (
+                <SilverLaceJourneySection
+                  key={block.id}
+                  milestones={resolvedMilestones}
+                />
+              );
+            }
+            if (block.type === 'timeline' && event.programmeSchedule?.length) {
+              return (
+                <SilverLaceScheduleSection
+                  key={block.id}
+                  items={event.programmeSchedule}
+                  date={event.date}
+                  venue={event.venue}
+                />
+              );
+            }
+            if (block.type === 'venue-map' && (event.venue || event.city)) {
+              return (
+                <React.Fragment key={block.id}>
+                  <LaceOrnamentalFrame>
+                    <VenueSection
+                      event={event}
+                      venue={event.venue}
+                      address={event.address}
+                      city={event.city}
+                      directionsNote={event.directionsNote}
+                      googleMapsUrl={event.googleMapsUrl}
+                      calendarData={calendar}
+                    />
+                  </LaceOrnamentalFrame>
+                  <SilverLaceDressCodeSection
+                    dressCode={event.dressCode || event.ceremonyDetails?.dressCode}
+                    colors={event.ceremonyDetails?.dressCodeColors}
+                  />
+                </React.Fragment>
+              );
+            }
+          }
+
+          return (
+            <BlockRenderer
+              key={block.id}
+              block={block}
+              event={event}
+              guestToken={guestToken}
+              guestName={guestName}
+              previewMode={previewMode}
+            />
+          );
+        })}
       </>
     );
   }
 
   const activeKeys = sectionKeys || getDefaultInvitationSections(event.category);
-  const calendar = buildCalendarData(event);
   const isMemorial = event.category === 'memorial' || event.category === 'funeral';
   const hasVenueInKeys = activeKeys.includes('venue');
 
@@ -95,6 +168,17 @@ export function InvitationSectionsRenderer({
 
       case 'countdown': {
         if (!event.date) return null;
+        if (isSilverRococo) {
+          return (
+            <CountdownIllustration
+              key={key}
+              eventDate={event.date}
+              eventTime={event.time}
+              timezone={event.timezone}
+              caption={event.countdownLabel}
+            />
+          );
+        }
         return (
           <CountdownSection
             key={key}
@@ -107,15 +191,36 @@ export function InvitationSectionsRenderer({
       }
 
       case 'story': {
-        const milestones = event.ourStoryMilestones?.length
-          ? event.ourStoryMilestones
-          : event.story
-            ? [{ yearOrDate: 'A note from the hosts', title: 'Our story', story: event.story }]
-            : [];
-        return milestones.length ? <StorySection key={key} milestones={milestones} /> : null;
+        if (isSilverRococo) {
+          return resolvedMilestones.length ? (
+            <SilverLaceJourneySection key={key} milestones={resolvedMilestones} />
+          ) : null;
+        }
+        return resolvedMilestones.length ? <StorySection key={key} milestones={resolvedMilestones} /> : null;
       }
 
       case 'ceremony': {
+        if (isSilverRococo && (event.ceremonyDetails || event.receptionDetails || event.venue || event.city)) {
+          return (
+            <React.Fragment key={key}>
+              <LaceOrnamentalFrame>
+                <VenueSection
+                  event={event}
+                  venue={event.venue}
+                  address={event.address}
+                  city={event.city}
+                  directionsNote={event.directionsNote}
+                  googleMapsUrl={event.googleMapsUrl}
+                  calendarData={calendar}
+                />
+              </LaceOrnamentalFrame>
+              <SilverLaceDressCodeSection
+                dressCode={event.dressCode || event.ceremonyDetails?.dressCode}
+                colors={event.ceremonyDetails?.dressCodeColors}
+              />
+            </React.Fragment>
+          );
+        }
         if (event.ceremonyDetails || event.receptionDetails) {
           return (
             <CeremonyReceptionSection
@@ -146,6 +251,21 @@ export function InvitationSectionsRenderer({
 
       case 'venue': {
         if (!event.venue && !event.city) return null;
+        if (isSilverRococo) {
+          return (
+            <LaceOrnamentalFrame key={key}>
+              <VenueSection
+                event={event}
+                venue={event.venue}
+                address={event.address}
+                city={event.city}
+                directionsNote={event.directionsNote}
+                googleMapsUrl={event.googleMapsUrl}
+                calendarData={calendar}
+              />
+            </LaceOrnamentalFrame>
+          );
+        }
         return (
           <VenueSection
             key={key}
@@ -160,6 +280,16 @@ export function InvitationSectionsRenderer({
       }
 
       case 'schedule':
+        if (isSilverRococo) {
+          return event.programmeSchedule?.length ? (
+            <SilverLaceScheduleSection
+              key={key}
+              items={event.programmeSchedule}
+              date={event.date}
+              venue={event.venue}
+            />
+          ) : null;
+        }
         return event.programmeSchedule?.length ? (
           <ScheduleSection key={key} items={event.programmeSchedule} />
         ) : null;

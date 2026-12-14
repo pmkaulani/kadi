@@ -58,16 +58,11 @@ Boxes may be used when they genuinely improve grouping or task comprehension, es
 
 ## Invitation opening interaction
 
-The opening must visibly show the physical layers. At minimum:
+The opening must visibly show the physical layers. Depending on the template's `OpeningMechanism`, Kadi supports distinct physical constructions:
 
-1. Closed envelope, liner, seal and the guest/event identity.
-2. Seal reaction on tap.
-3. Flap hinge and perspective rotation.
-4. Liner becomes visible.
-5. Card rises from the envelope pocket, tilts slightly and casts a realistic soft shadow.
-6. Card settles and expands into the invitation hero, not into a generic modal/card container.
-7. Event typography and photo reveal in a controlled, event-specific sequence.
-8. The remainder of the page is a live, scrollable invitation with gallery, itinerary, venue and RSVP as appropriate.
+1. **Classic wax-sealed envelope (`classic-wax-flap`):** Closed envelope, liner, `WaxSeal` reaction on tap, top-hinged flap rotation, rising card and inserts, settling into the invitation hero.
+2. **Diagonal ribbon fold (`blue-floral-fold`):** Tall portrait warm-ivory envelope with individual diagonal and side fold panels, fine central seam, and a multi-part SVG `SatinRibbonBow` (`silver-satin`) whose loops, knot, and tails release independently before the folds open to expose the blue watercolor liner and emerging portrait card.
+3. **Embossed or lace symmetrical gatefold (`sage-gatefold` / `silver-lace-rococo`):** Symmetrical left and right doors hinged from their outer vertical edges (`rotateY`), secured by a satin bow (`sage-satin` or `pearl-white`), opening to reveal an inner botanical liner or parted silk drapery and central invitation card without rendering `WaxSeal`.
 
 A fade-only transition is insufficient. Keep a visible skip-to-details control, replay control, keyboard support, reduced-motion experience, and audio only after deliberate interaction.
 

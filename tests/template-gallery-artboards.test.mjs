@@ -6,7 +6,7 @@ import { getTemplateCanvasElements } from '../src/lib/templates/canvas-defaults'
 
 test('Template library uses a distinct hero photo for every curated design', () => {
   const sourceKeys = TEMPLATES.map((template) => template.sampleData.heroImage.split('?')[0]);
-  assert.equal(TEMPLATES.length, 39, 'the curated template collection should remain complete');
+  assert.equal(TEMPLATES.length, 42, 'the curated template collection should remain complete');
   assert.equal(new Set(sourceKeys).size, sourceKeys.length, 'template thumbnails should not recycle the same hero photograph');
 });
 

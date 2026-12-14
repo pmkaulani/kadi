@@ -183,7 +183,11 @@ export function InvitationRenderer({
       <EnvelopeRenderer
         key={restartKey ? String(restartKey) : undefined}
         template={resolvedTemplate}
+        event={config.event}
+        guestToken={config.guestToken}
         guestName={config.guestName}
+        allowedPlusOnes={config.allowedPlusOnes}
+        visibleSections={config.visibleSections}
         audioUrl={effectiveAudioUrl}
         isDemo={isDemo}
         design={config.design}
@@ -197,6 +201,7 @@ export function InvitationRenderer({
           guestToken={config.guestToken}
           guestName={config.guestName}
           previewMode={isDemo}
+          experienceTheme={resolvedTemplate.experienceTheme}
         />
       </EnvelopeRenderer>
     </InvitationThemeScope>

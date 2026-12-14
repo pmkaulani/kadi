@@ -170,13 +170,13 @@ export function VenueSection({
         {/* Multi-Location Switcher Tabs (Ceremony vs Reception or Church Service vs Burial) */}
         {isMultiLocation && (
           <div className="flex items-center justify-center">
-            <div className="inline-flex p-1 bg-[#FAF7F0] rounded-lg border border-[#B99A62]/30 shadow-2xs gap-1 max-w-full overflow-x-auto">
+            <div className="inline-flex flex-wrap justify-center p-1 bg-[#FAF7F0] rounded-lg border border-[#B99A62]/30 shadow-2xs gap-1 max-w-full">
               {locations.map((loc, idx) => (
                 <button
                   key={loc.id || idx}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`px-4 py-2 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap select-none ${
+                  className={`px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap select-none ${
                     activeIdx === idx
                       ? 'bg-[var(--event-primary,#934638)] text-white shadow-xs'
                       : 'text-[#6D6558] hover:text-[#272620] hover:bg-black/[0.03]'
